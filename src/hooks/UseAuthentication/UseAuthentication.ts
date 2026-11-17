@@ -11,8 +11,9 @@ interface UseAuthenticationReturn {
   login: () => Promise<void>;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
-//const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'http://localhost:3000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") ||
+  "https://vehicle-inspection-app-server.onrender.com";
 
 export const useAuthentication = (): UseAuthenticationReturn => {
   const [email, setEmail] = useState("");
@@ -22,6 +23,17 @@ export const useAuthentication = (): UseAuthenticationReturn => {
   const navigate = useNavigate();
 
   const login = async () => {
+    const normalizedEmail = email.trim();
+
+    if (!normalizedEmail || !password) {
+      setError("Ingresa tu correo electrónico y contraseña.");
+      return;
+    }
+
+    if (loading) {
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
@@ -31,25 +43,39 @@ export const useAuthentication = (): UseAuthenticationReturn => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: normalizedEmail, password }),
       });
 
-      const data = await res.json();
+      const responseBody: unknown = await res.json().catch(() => null);
+      const data =
+        typeof responseBody === "object" && responseBody !== null
+          ? (responseBody as Record<string, unknown>)
+          : {};
 
       if (!res.ok) {
-        setError(data.message || "Error al iniciar sesión");
+        setError(
+          typeof data.message === "string"
+            ? data.message
+            : "Error al iniciar sesión"
+        );
         return;
       }
 
-      if (data.token) {
+      if (typeof data.token === "string" && data.token.length > 0) {
         sessionStorage.setItem("token", data.token);
-        sessionStorage.setItem("user", JSON.stringify(data.user));
+        if (data.user !== undefined) {
+          sessionStorage.setItem("user", JSON.stringify(data.user));
+        }
         navigate("/dashboard");
       } else {
         setError("Token ausente en la respuesta");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error de red");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "No se pudo conectar con el servidor. Inténtalo nuevamente."
+      );
     } finally {
       setLoading(false);
     }
