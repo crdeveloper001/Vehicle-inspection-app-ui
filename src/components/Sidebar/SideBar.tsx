@@ -24,9 +24,9 @@ export default function Sidebar({ mobileOpen, setMobileOpen }: any) {
   const menu = [
     { name: "Mi Perfil", path: "/profile", icon: <AccountCircle /> },
     { name: "Inicio", path: "/dashboard", icon: <Home /> },
-    { name: "Clientes", path: "/clients", icon: <Group /> },
-    { name: "Reportes", path: "/reports", icon: <DescriptionIcon /> },
-    { name: "Cotizaciones", path: "/quotes", icon: <SettingsIcon /> },
+    { name: "Clientes Actuales", path: "/clients", icon: <Group /> },
+    { name: "Revisiones para compra", path: "/reports", icon: <DescriptionIcon /> },
+    { name: "Cotizaciones Generales", path: "/quotes", icon: <SettingsIcon /> },
     { name: "Logs del sistema", path: "/logs", icon: <ListAltIcon /> },
     { name: "Salir", path: "/", icon: <LogoutIcon /> },
   ];
