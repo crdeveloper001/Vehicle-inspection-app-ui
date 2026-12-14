@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import type { LogRecord } from '../../interfaces/Logs';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
-const LOGS_ENDPOINT = `${API_BASE_URL}/api/logs`;
+const LOGS_ROUTE = import.meta.env.VITE_API_LOGS_ROUTE || '/api/logs';
+const LOGS_ENDPOINT = `${API_BASE_URL}${LOGS_ROUTE}`;
 
 interface LogsResponse {
     success: boolean;

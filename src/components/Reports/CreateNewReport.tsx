@@ -48,6 +48,7 @@ type ClientSearchResult = {
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
   'https://vehicle-inspection-app-server.onrender.com';
+const CLIENTS_ROUTE = import.meta.env.VITE_API_CLIENTS_ROUTE || '/api/clients';
 
 const carBrands = [
   'Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'BMW', 'Mercedes-Benz',
@@ -266,7 +267,7 @@ const CreateNewReport = ({ onSave, loading = false, error = null }: CreateNewRep
     try {
       setClientSearchLoading(true);
       const response = await fetch(
-        `${API_BASE_URL}/api/clients/search?name=${encodeURIComponent(query)}&phone=${encodeURIComponent(query)}`
+        `${API_BASE_URL}${CLIENTS_ROUTE}/search?name=${encodeURIComponent(query)}&phone=${encodeURIComponent(query)}`
       );
       if (!response.ok) throw new Error('Client not found.');
 

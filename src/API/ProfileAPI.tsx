@@ -3,9 +3,10 @@ import axios, { AxiosInstance } from "axios";
 
 //const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'http://localhost:3000';
+const PROFILES_ROUTE = import.meta.env.VITE_API_PROFILES_ROUTE || '/api/profiles';
 
 const profileAPI: AxiosInstance = axios.create({
-    baseURL: `${API_BASE_URL}/api/profiles`,
+    baseURL: `${API_BASE_URL}${PROFILES_ROUTE}`,
 });
 
 interface ProfileData {

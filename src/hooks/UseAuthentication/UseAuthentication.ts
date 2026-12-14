@@ -14,6 +14,7 @@ interface UseAuthenticationReturn {
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") ||
   "https://vehicle-inspection-app-server.onrender.com";
+const AUTH_ROUTE = import.meta.env.VITE_API_AUTH_ROUTE || "/api/auth";
 
 export const useAuthentication = (): UseAuthenticationReturn => {
   const [email, setEmail] = useState("");
@@ -38,7 +39,7 @@ export const useAuthentication = (): UseAuthenticationReturn => {
       setLoading(true);
       setError(null);
 
-      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      const res = await fetch(`${API_BASE_URL}${AUTH_ROUTE}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

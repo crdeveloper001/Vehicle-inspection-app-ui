@@ -22,6 +22,9 @@ import { PurchaseReport } from '../../interfaces/PurchaseReport';
 import useReports from '../../hooks/UseReports/UseReports';
 import CreateNewReport from './CreateNewReport';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
+const INSPECTIONS_ROUTE = import.meta.env.VITE_API_INSPECTIONS_ROUTE || '/api/inspections';
+
 // initial empty list; real data loaded from API via useReports
 const mockReports: PurchaseReport[] = [];
 
@@ -150,8 +153,7 @@ const InspectionsReports = () => {
                                             onClick={() => {
                                                 // Open secured/dynamic API endpoint that returns the PDF
                                                 if (!report._id) return; // ensure id exists
-                                                const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
-                                                const url = `${API_BASE_URL}/api/inspections/${encodeURIComponent(String(report._id))}/pdf`;
+                                                const url = `${API_BASE_URL}${INSPECTIONS_ROUTE}/${encodeURIComponent(String(report._id))}/pdf`;
                                                 window.open(url, '_blank', 'noopener,noreferrer');
                                             }}
                                         >
@@ -162,8 +164,7 @@ const InspectionsReports = () => {
                                         <IconButton
                                             size="small"
                                             onClick={async () => {
-                                                const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://vehicle-inspection-app-server.onrender.com';
-                                                const url = `${API_BASE_URL}/api/inspections/${encodeURIComponent(String(report._id))}/pdf`;
+                                                const url = `${API_BASE_URL}${INSPECTIONS_ROUTE}/${encodeURIComponent(String(report._id))}/pdf`;
                                                 if ((navigator as any).share) {
                                                     try {
                                                         await (navigator as any).share({ title: 'Informe', url });
